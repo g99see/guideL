@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LGuide | Linux Command Reference</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        .glass {
+            background: rgba(17, 24, 39, 0.7);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .card-hover:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.3), 0 10px 10px -5px rgba(0, 0, 0, 0.04), 0 0 20px rgba(16, 185, 129, 0.2);
+            border-color: rgba(16, 185, 129, 0.5);
+        }
+        .text-gradient {
+            background: linear-gradient(to right, #10b981, #3b82f6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+    </style>
+</head>
+<body class="bg-gray-900 text-gray-100 min-h-screen flex flex-col">
+
+    <!-- Navbar -->
+    <nav class="glass fixed top-0 w-full z-50 px-6 py-4">
+        <div class="max-w-7xl mx-auto flex justify-between items-center">
+            <div class="flex items-center gap-2">
+                <i data-lucide="terminal" class="text-emerald-500"></i>
+                <span class="text-xl font-bold tracking-tighter">L<span class="text-emerald-500">Guide</span></span>
+            </div>
+            <div class="hidden md:flex gap-8 text-sm font-medium text-gray-400">
+                <a href="files.html" class="hover:text-emerald-400 transition-colors">Файлы</a>
+                <a href="arch.html" class="hover:text-emerald-400 transition-colors">Arch Linux</a>
+                <a href="nvim.html" class="hover:text-emerald-400 transition-colors">Neovim</a>
+                <a href="etc.html" class="hover:text-emerald-400 transition-colors">Система (/etc)</a>
+            </div>
+            <button class="md:hidden text-gray-400">
+                <i data-lucide="menu"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="relative pt-32 pb-20 px-6 overflow-hidden">
+        <div class="absolute top-0 left-1/2 -translate-x-1/2 w-full h-full -z-10">
+            <div class="absolute top-20 left-1/4 w-72 h-72 bg-emerald-500/10 rounded-full blur-[120px]"></div>
+            <div class="absolute bottom-20 right-1/4 w-72 h-72 bg-blue-500/10 rounded-full blur-[120px]"></div>
+        </div>
+
+        <div class="max-w-5xl mx-auto text-center animate__animated animate__fadeInUp">
+            <h1 class="text-5xl md:text-7xl font-extrabold mb-6 tracking-tight">
+                Твой идеальный <br/><span class="text-gradient">Linux Справочник</span>
+            </h1>
+            <p class="text-lg md:text-xl text-gray-400 mb-10 max-w-2xl mx-auto">
+                Быстрый доступ к самым важным командам, конфигурациям и шпаргалкам для профессионалов.
+            </p>
+            <div class="flex flex-wrap justify-center gap-4">
+                <a href="#features" class="bg-emerald-600 hover:bg-emerald-500 text-white px-8 py-3 rounded-full font-semibold transition-all shadow-lg shadow-emerald-500/20">
+                    Начать изучение
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Features Section -->
+    <main id="features" class="max-w-7xl mx-auto px-6 py-20 flex-grow">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+            
+            <!-- Card 1: Files -->
+            <a href="files.html" class="glass p-8 rounded-3xl card-hover transition-all duration-300 animate__animated animate__fadeInUp" style="animation-delay: 0.1s;">
+                <div class="w-12 h-12 bg-emerald-500/20 rounded-xl flex items-center justify-center mb-6">
+                    <i data-lucide="folder-open" class="text-emerald-500"></i>
+                </div>
+                <h3 class="text-xl font-bold mb-3">Работа с файлами</h3>
+                <p class="text-gray-400 text-sm leading-relaxed">
+                    Все базовые команды: навигация, создание, удаление и управление правами доступа.
+                </p>
+            </a>
+
+            <!-- Card 2: Arch -->
+            <a href="arch.html" class="glass p-8 rounded-3xl card-hover transition-all duration-300 animate__animated animate__fadeInUp" style="animation-delay: 0.2s;">
+                <div class="w-12 h-12 bg-blue-500/20 rounded-xl flex items-center justify-center mb-6">
+                    <i data-lucide="box" class="text-blue-500"></i>
+                </div>
+                <h3 class="text-xl font-bold mb-3">Arch Linux</h3>
+                <p class="text-gray-400 text-sm leading-relaxed">
+                    Pacman, управление ключами, системные сервисы и обслуживание дистрибутива.
+                </p>
+            </a>
+
+            <!-- Card 3: Neovim -->
+            <a href="nvim.html" class="glass p-8 rounded-3xl card-hover transition-all duration-300 animate__animated animate__fadeInUp" style="animation-delay: 0.3s;">
+                <div class="w-12 h-12 bg-purple-500/20 rounded-xl flex items-center justify-center mb-6">
+                    <i data-lucide="edit-3" class="text-purple-500"></i>
+                </div>
+                <h3 class="text-xl font-bold mb-3">Neovim Master</h3>
+                <p class="text-gray-400 text-sm leading-relaxed">
+                    Полная шпаргалка по режимам, навигации, командам редактирования и окнам.
+                </p>
+            </a>
+
+            <!-- Card 4: etc -->
+            <a href="etc.html" class="glass p-8 rounded-3xl card-hover transition-all duration-300 animate__animated animate__fadeInUp" style="animation-delay: 0.4s;">
+                <div class="w-12 h-12 bg-amber-500/20 rounded-xl flex items-center justify-center mb-6">
+                    <i data-lucide="settings" class="text-amber-500"></i>
+                </div>
+                <h3 class="text-xl font-bold mb-3">Конфигурация /etc</h3>
+                <p class="text-gray-400 text-sm leading-relaxed">
+                    Гайд по ключевым файлам системы: пользователи, сеть, загрузка и безопасность.
+                </p>
+            </a>
+
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-gray-800 py-10 text-center text-gray-500 text-sm">
+        <p>&copy; 2026 LGuide. Сделано для любителей терминала.</p>
+    </footer>
+
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+</html>

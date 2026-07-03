@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Файловые команды | LGuide</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        code, pre { font-family: 'Fira Code', monospace; }
+        .glass {
+            background: rgba(17, 24, 39, 0.7);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .terminal-window {
+            background: #0d1117;
+            border: 1px solid #30363d;
+            border-radius: 8px;
+            position: relative;
+            overflow: hidden;
+        }
+        .terminal-content {
+            overflow-x: auto;
+        }
+        .terminal-content::-webkit-scrollbar {
+            height: 4px;
+        }
+        .terminal-content::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .terminal-content::-webkit-scrollbar-thumb {
+            background: #30363d;
+            border-radius: 10px;
+        }
+        .terminal-header {
+            background: #161b22;
+            padding: 8px 12px;
+            border-bottom: 1px solid #30363d;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-radius: 8px 8px 0 0;
+        }
+        .terminal-dot { width: 12px; height: 12px; border-radius: 50%; }
+        .dot-red { background: #ff5f56; }
+        .dot-yellow { background: #ffbd2e; }
+        .dot-green { background: #27c93f; }
+    </style>
+</head>
+<body class="bg-gray-900 text-gray-100 min-h-screen flex flex-col">
+
+    <!-- Navbar -->
+    <nav class="glass fixed top-0 w-full z-50 px-6 py-4">
+        <div class="max-w-7xl mx-auto flex justify-between items-center">
+            <div class="flex items-center gap-2">
+                <a href="index.html" class="flex items-center gap-2">
+                    <i data-lucide="terminal" class="text-emerald-500"></i>
+                    <span class="text-xl font-bold tracking-tighter">L<span class="text-emerald-500">Guide</span></span>
+                </a>
+            </div>
+            <div class="hidden md:flex gap-8 text-sm font-medium text-gray-400">
+                <a href="files.html" class="text-emerald-400">Файлы</a>
+                <a href="arch.html" class="hover:text-emerald-400 transition-colors">Arch Linux</a>
+                <a href="nvim.html" class="hover:text-emerald-400 transition-colors">Neovim</a>
+                <a href="etc.html" class="hover:text-emerald-400 transition-colors">Система (/etc)</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="flex-grow pt-24 pb-12 px-6 max-w-5xl mx-auto w-full">
+        <div class="animate__animated animate__fadeIn">
+            <h1 class="text-4xl font-extrabold mb-2">Работа с файлами</h1>
+            <p class="text-gray-400 mb-12">Подробный справочник по основным командам Linux для управления файловой системой.</p>
+
+            <!-- SECTION: NAVIGATION -->
+            <section class="mb-16">
+                <div class="flex items-center gap-3 mb-8">
+                    <i data-lucide="navigation" class="text-emerald-500 w-8 h-8"></i>
+                    <h2 class="text-3xl font-bold">Навигация</h2>
+                </div>
+
+                <div class="space-y-10">
+                    <!-- Command: ls -->
+                    <div class="space-y-4">
+                        <div class="flex items-baseline gap-3">
+                            <h3 class="text-2xl font-bold text-emerald-400">ls</h3>
+                            <span class="text-gray-500 text-sm italic">list</span>
+                        </div>
+                        <p class="text-gray-300">Выводит список файлов и директорий в текущем или указанном каталоге.</p>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div class="terminal-window">
+                                <div class="terminal-header">
+                                    <div class="flex gap-2">
+                                        <div class="terminal-dot dot-red"></div>
+                                        <div class="terminal-dot dot-yellow"></div>
+                                        <div class="terminal-dot dot-green"></div>
+                                    </div>
+                                    <span class="text-[10px] text-gray-500 font-mono">bash — ls_examples</span>
+                                </div>
+                                <div class="p-4 terminal-content">
+                                    <pre class="text-sm text-emerald-400 leading-relaxed"><code>ls -l          # Длинный формат (права, размер, дата)
+ls -a          # Показать скрытые файлы (начинаются с .)
+ls -lh         # Человекочитаемый формат (KB, MB, GB)
+ls -R          # Рекурсивный список поддиректорий</code></pre>
+                                </div>
+                                <button onclick="copyCode(this)" class="absolute bottom-2 right-2 p-2 text-gray-500 hover:text-white transition-colors">
+                                    <i data-lucide="copy" class="w-4 h-4"></i>
+                                </button>
+                            </div>
+                            <div class="glass p-6 rounded-2xl text-sm text-gray-400 flex items-center">
+                                <p>Позволяет быстро ознакомиться с содержимым папки. Флаг <code class="text-emerald-500">-a</code> критически важен для поиска конфигурационных файлов (например, <code class="text-emerald-500">.bashrc</code>).</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Command: cd -->
+                    <div class="space-y-4">
+                        <div class="flex items-baseline gap-3">
+                            <h3 class="text-2xl font-bold text-emerald-400">cd</h3>
+                            <span class="text-gray-500 text-sm italic">change directory</span>
+                        </div>
+                        <p class="text-gray-300">Переход между директориями.</p>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div class="terminal-window">
+                                <div class="terminal-header">
+                                    <div class="flex gap-2">
+                                        <div class="terminal-dot dot-red"></div>
+                                        <div class="terminal-dot dot-yellow"></div>
+                                        <div class="terminal-dot dot-green"></div>
+                                    </div>
+                                    <span class="text-[10px] text-gray-500 font-mono">bash — cd_examples</span>
+                                </div>
+                                <div class="p-4 terminal-content">
+                                    <pre class="text-sm text-emerald-400 leading-relaxed"><code>cd /var/log         # Перейти по абсолютному пути
+cd ..               # Подняться на один уровень вверх
+cd ~                # Перейти в домашнюю директорию
+cd -                # Вернуться в предыдущую директорию</code></pre>
+                                </div>
+                                <button onclick="copyCode(this)" class="absolute bottom-2 right-2 p-2 text-gray-500 hover:text-white transition-colors">
+                                    <i data-lucide="copy" class="w-4 h-4"></i>
+                                </button>
+                            </div>
+                            <div class="glass p-6 rounded-2xl text-sm text-gray-400 flex items-center">
+                                <p>Тильда (<code class="text-emerald-500">~</code>) — это сокращение для пути вашего пользователя. Использование <code class="text-emerald-500">cd -</code> очень удобно при прыжках между папками.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Command: pwd -->
+                    <div class="space-y-4">
+                        <div class="flex items-baseline gap-3">
+                            <h3 class="text-2xl font-bold text-emerald-400">pwd</h3>
+                            <span class="text-gray-500 text-sm italic">print working directory</span>
+                        </div>
+                        <p class="text-gray-300">Показать полный путь до текущей директории.</p>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div class="terminal-window">
+                                <div class="terminal-header">
+                                    <div class="flex gap-2">
+                                        <div class="terminal-dot dot-red"></div>
+                                        <div class="terminal-dot dot-yellow"></div>
+                                        <div class="terminal-dot dot-green"></div>
+                                    </div>
+                                    <span class="text-[10px] text-gray-500 font-mono">bash — pwd_examples</span>
+                                </div>
+                                <div class="p-4 terminal-content">
+                                    <pre class="text-sm text-emerald-400 leading-relaxed"><code>pwd</code></pre>
+                                </div>
+                                <button onclick="copyCode(this)" class="absolute bottom-2 right-2 p-2 text-gray-500 hover:text-white transition-colors">
+                                    <i data-lucide="copy" class="w-4 h-4"></i>
+                                </button>
+                            </div>
+                            <div class="glass p-6 rounded-2xl text-sm text-gray-400 flex items-center">
+                                <p>Помогает не потеряться в глубоких структурах каталогов. Выводит путь в абсолютном формате (начиная с <code class="text-emerald-500">/</code>).</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECTION: FILE OPERATIONS -->
+            <section class="mb-16">
+                <div class="flex items-center gap-3 mb-8">
+                    <i data-lucide="file-plus" class="text-blue-500 w-8 h-8"></i>
+                    <h2 class="text-3xl font-bold">Манипуляции с файлами</h2>
+                </div>
+
+                <div class="space-y-10">
+                    <!-- Command: mkdir -->
+                    <div class="space-y-4">
+                        <div class="flex items-baseline gap-3">
+                            <h3 class="text-2xl font-bold text-blue-400">mkdir</h3>
+                            <span class="text-gray-500 text-sm italic">make directory</span>
+                        </div>
+                        <p class="text-gray-300">Создание новых папок.</p>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div class="terminal-window">
+                                <div class="terminal-header">
+                                    <div class="flex gap-2">
+                                        <div class="terminal-dot dot-red"></div>
+                                        <div class="terminal-dot dot-yellow"></div>
+                                        <div class="terminal-dot dot-green"></div>
+                                    </div>
+                                    <span class="text-[10px] text-gray-500 font-mono">bash — mkdir_examples</span>
+                                </div>
+                                <div class="p-4 terminal-content">
+                                    <pre class="text-sm text-blue-400 leading-relaxed"><code>mkdir my_folder            # Создать папку
+mkdir -p a/b/c             # Создать всю цепочку папок сразу</code></pre>
+                                </div>
+                                <button onclick="copyCode(this)" class="absolute bottom-2 right-2 p-2 text-gray-500 hover:text-white transition-colors">
+                                    <i data-lucide="copy" class="w-4 h-4"></i>
+                                </button>
+                            </div>
+                            <div class="glass p-6 rounded-2xl text-sm text-gray-400 flex items-center">
+                                <p>Флаг <code class="text-blue-500">-p</code> (parents) незаменим, когда нужно создать сложную структуру директорий одной командой.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Command: touch -->
+                    <div class="space-y-4">
+                        <div class="flex items-baseline gap-3">
+                            <h3 class="text-2xl font-bold text-blue-400">touch</h3>
+                            <span class="text-gray-500 text-sm italic">create file</span>
+                        </div>
+                        <p class="text-gray-300">Создание пустого файла или обновление времени последнего изменения.</p>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div class="terminal-window">
+                                <div class="terminal-header">
+                                    <div class="flex gap-2">
+                                        <div class="terminal-dot dot-red"></div>
+                                        <div class="terminal-dot dot-yellow"></div>
+                                        <div class="terminal-dot dot-green"></div>
+                                    </div>
+                                    <span class="text-[10px] text-gray-500 font-mono">bash — touch_examples</span>
+                                </div>
+                                <div class="p-4 terminal-content">
+                                    <pre class="text-sm text-blue-400 leading-relaxed"><code>touch README.md            # Создать пустой файл
+touch file{1..5}.txt       # Создать сразу 5 файлов (file1.txt, ...)</code></pre>
+                                </div>
+                                <button onclick="copyCode(this)" class="absolute bottom-2 right-2 p-2 text-gray-500 hover:text-white transition-colors">
+                                    <i data-lucide="copy" class="w-4 h-4"></i>
+                                </button>
+                            </div>
+                            <div class="glass p-6 rounded-2xl text-sm text-gray-400 flex items-center">
+                                <p>Использование фигурных скобок <code class="text-blue-500">{..}</code> — это мощный способ массового создания файлов одной командой.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Command: cp -->
+                    <div class="space-y-4">
+                        <div class="flex items-baseline gap-3">
+                            <h3 class="text-2xl font-bold text-blue-400">cp</h3>
+                            <span class="text-gray-500 text-sm italic">copy</span>
+                        </div>
+                        <p class="text-gray-300">Копирование файлов или директорий.</p>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div class="terminal-window">
+                                <div class="terminal-header">
+                                    <div class="flex gap-2">
+                                        <div class="terminal-dot dot-red"></div>
+                                        <div class="terminal-dot dot-yellow"></div>
+                                        <div class="terminal-dot dot-green"></div>
+                                    </div>
+                                    <span class="text-[10px] text-gray-500 font-mono">bash — cp_examples</span>
+                                </div>
+                                <div class="p-4 terminal-content">
+                                    <pre class="text-sm text-blue-400 leading-relaxed"><code>cp file.txt backup.txt     # Копировать файл
+cp -r folder/ backup/      # Копировать директорию рекурсивно</code></pre>
+                                </div>
+                                <button onclick="copyCode(this)" class="absolute bottom-2 right-2 p-2 text-gray-500 hover:text-white transition-colors">
+                                    <i data-lucide="copy" class="w-4 h-4"></i>
+                                </button>
+                            </div>
+                            <div class="glass p-6 rounded-2xl text-sm text-gray-400 flex items-center">
+                                <p>Для копирования папок обязательно используйте флаг <code class="text-blue-500">-r</code> (recursive), иначе команда выдаст ошибку.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Command: mv -->
+                    <div class="space-y-4">
+                        <div class="flex items-baseline gap-3">
+                            <h3 class="text-2xl font-bold text-blue-400">mv</h3>
+                            <span class="text-gray-500 text-sm italic">move / rename</span>
+                        </div>
+                        <p class="text-gray-300">Перемещение или переименование файлов и директорий.</p>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div class="terminal-window">
+                                <div class="terminal-header">
+                                    <div class="flex gap-2">
+                                        <div class="terminal-dot dot-red"></div>
+                                        <div class="terminal-dot dot-yellow"></div>
+                                        <div class="terminal-dot dot-green"></div>
+                                    </div>
+                                    <span class="text-[10px] text-gray-500 font-mono">bash — mv_examples</span>
+                                </div>
+                                <div class="p-4 terminal-content">
+                                    <pre class="text-sm text-blue-400 leading-relaxed"><code>mv old_name.txt new_name.txt  # Переименовать
+mv file.txt ~/Documents/       # Переместить в папку</code></pre>
+                                </div>
+                                <button onclick="copyCode(this)" class="absolute bottom-2 right-2 p-2 text-gray-500 hover:text-white transition-colors">
+                                    <i data-lucide="copy" class="w-4 h-4"></i>
+                                </button>
+                            </div>
+                            <div class="glass p-6 rounded-2xl text-sm text-gray-400 flex items-center">
+                                <p>В Linux "переименование" — это просто перемещение файла в ту же папку, но с новым именем.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Command: rm -->
+                    <div class="space-y-4">
+                        <div class="flex items-baseline gap-3">
+                            <h3 class="text-2xl font-bold text-red-400">rm</h3>
+                            <span class="text-gray-500 text-sm italic">remove</span>
+                        </div>
+                        <p class="text-gray-300">Удаление файлов и директорий. <strong class="text-red-500">Будьте осторожны!</strong></p>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div class="terminal-window">
+                                <div class="terminal-header">
+                                    <div class="flex gap-2">
+                                        <div class="terminal-dot dot-red"></div>
+                                        <div class="terminal-dot dot-yellow"></div>
+                                        <div class="terminal-dot dot-green"></div>
+                                    </div>
+                                    <span class="text-[10px] text-gray-500 font-mono">bash — rm_examples</span>
+                                </div>
+                                <div class="p-4 terminal-content">
+                                    <pre class="text-sm text-red-400 leading-relaxed"><code>rm file.txt                # Удалить файл
+rm -r folder/              # Удалить папку и всё её содержимое
+rm -rf folder/             # Принудительное удаление (без вопросов)</code></pre>
+                                </div>
+                                <button onclick="copyCode(this)" class="absolute bottom-2 right-2 p-2 text-gray-500 hover:text-white transition-colors">
+                                    <i data-lucide="copy" class="w-4 h-4"></i>
+                                </button>
+                            </div>
+                            <div class="glass p-6 rounded-2xl text-sm text-gray-400 flex items-center">
+                                <p>Команда <code class="text-red-500">rm -rf</code> не просит подтверждения и удаляет данные навсегда. Всегда проверяйте путь перед нажатием Enter.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECTION: CONTENT & SEARCH -->
+            <section class="mb-16">
+                <div class="flex items-center gap-3 mb-8">
+                    <i data-lucide="search" class="text-purple-500 w-8 h-8"></i>
+                    <h2 class="text-3xl font-bold">Содержимое и Поиск</h2>
+                </div>
+
+                <div class="space-y-10">
+                    <!-- Command: cat/less/tail -->
+                    <div class="space-y-4">
+                        <div class="flex items-baseline gap-3">
+                            <h3 class="text-2xl font-bold text-purple-400">Просмотр файлов</h3>
+                            <span class="text-gray-500 text-sm italic">cat, less, tail</span>
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div class="terminal-window">
+                                <div class="terminal-header">
+                                    <div class="flex gap-2">
+                                        <div class="terminal-dot dot-red"></div>
+                                        <div class="terminal-dot dot-yellow"></div>
+                                        <div class="terminal-dot dot-green"></div>
+                                    </div>
+                                    <span class="text-[10px] text-gray-500 font-mono">bash — view_examples</span>
+                                </div>
+                                <div class="p-4 terminal-content">
+                                    <pre class="text-sm text-purple-400 leading-relaxed"><code>cat file.txt               # Вывести всё в терминал
+less file.txt              # Интерактивный просмотр (прокрутка)
+tail -n 20 file.log        # Последние 20 строк файла
+tail -f file.log           # Следить за файлом в реальном времени</code></pre>
+                                </div>
+                                <button onclick="copyCode(this)" class="absolute bottom-2 right-2 p-2 text-gray-500 hover:text-white transition-colors">
+                                    <i data-lucide="copy" class="w-4 h-4"></i>
+                                </button>
+                            </div>
+                            <div class="glass p-6 rounded-2xl text-sm text-gray-400 flex items-center">
+                                <p><code class="text-purple-500">tail -f</code> — это "магия" для разработчиков и админов. Позволяет видеть логи приложения прямо в момент их записи.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Command: grep -->
+                    <div class="space-y-4">
+                        <div class="flex items-baseline gap-3">
+                            <h3 class="text-2xl font-bold text-purple-400">grep</h3>
+                            <span class="text-gray-500 text-sm italic">search pattern</span>
+                        </div>
+                        <p class="text-gray-300">Поиск строк, соответствующих заданному шаблону.</p>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div class="terminal-window">
+                                <div class="terminal-header">
+                                    <div class="flex gap-2">
+                                        <div class="terminal-dot dot-red"></div>
+                                        <div class="terminal-dot dot-yellow"></div>
+                                        <div class="terminal-dot dot-green"></div>
+                                    </div>
+                                    <span class="text-[10px] text-gray-500 font-mono">bash — grep_examples</span>
+                                </div>
+                                <div class="p-4 terminal-content">
+                                    <pre class="text-sm text-purple-400 leading-relaxed"><code>grep "error" logs.txt      # Поиск "error" в файле
+grep -r "TODO" ./src/      # Рекурсивный поиск во всех файлах
+grep -i "apple" file.txt   # Поиск без учета регистра (case-insensitive)</code></pre>
+                                </div>
+                                <button onclick="copyCode(this)" class="absolute bottom-2 right-2 p-2 text-gray-500 hover:text-white transition-colors">
+                                    <i data-lucide="copy" class="w-4 h-4"></i>
+                                </button>
+                            </div>
+                            <div class="glass p-6 rounded-2xl text-sm text-gray-400 flex items-center">
+                                <p>Комбинируя <code class="text-purple-500">grep</code> с другими командами через Pipe (<code class="text-purple-500">|</code>), вы получаете невероятную мощь фильтрации данных.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Command: find -->
+                    <div class="space-y-4">
+                        <div class="flex items-baseline gap-3">
+                            <h3 class="text-2xl font-bold text-purple-400">find</h3>
+                            <span class="text-gray-500 text-sm italic">search files</span>
+                        </div>
+                        <p class="text-gray-300">Поиск файлов и директорий в иерархии.</p>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div class="terminal-window">
+                                <div class="terminal-header">
+                                    <div class="flex gap-2">
+                                        <div class="terminal-dot dot-red"></div>
+                                        <div class="terminal-dot dot-yellow"></div>
+                                        <div class="terminal-dot dot-green"></div>
+                                    </div>
+                                    <span class="text-[10px] text-gray-500 font-mono">bash — find_examples</span>
+                                </div>
+                                <div class="p-4 terminal-content">
+                                    <pre class="text-sm text-purple-400 leading-relaxed"><code>find . -name "*.py"       # Поиск всех .py файлов в текущей папке
+find /home -user guest    # Поиск файлов, принадлежащих пользователю guest
+find . -type d -name "test" # Поиск только директорий с именем "test"</code></pre>
+                                </div>
+                                <button onclick="copyCode(this)" class="absolute bottom-2 right-2 p-2 text-gray-500 hover:text-white transition-colors">
+                                    <i data-lucide="copy" class="w-4 h-4"></i>
+                                </button>
+                            </div>
+                            <div class="glass p-6 rounded-2xl text-sm text-gray-400 flex items-center">
+                                <p>Используйте <code class="text-purple-500">-type f</code> для поиска только файлов, или <code class="text-purple-500">-type d</code> для только директорий.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECTION: PERMISSIONS -->
+            <section class="mb-16">
+                <div class="flex items-center gap-3 mb-8">
+                    <i data-lucide="shield-lock" class="text-amber-500 w-8 h-8"></i>
+                    <h2 class="text-3xl font-bold">Права и Владение</h2>
+                </div>
+
+                <div class="space-y-10">
+                    <!-- Command: chmod -->
+                    <div class="space-y-4">
+                        <div class="flex items-baseline gap-3">
+                            <h3 class="text-2xl font-bold text-amber-400">chmod</h3>
+                            <span class="text-gray-500 text-sm italic">change mode</span>
+                        </div>
+                        <p class="text-gray-300">Изменение прав доступа (Read, Write, Execute).</p>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div class="terminal-window">
+                                <div class="terminal-header">
+                                    <div class="flex gap-2">
+                                        <div class="terminal-dot dot-red"></div>
+                                        <div class="terminal-dot dot-yellow"></div>
+                                        <div class="terminal-dot dot-green"></div>
+                                    </div>
+                                    <span class="text-[10px] text-gray-500 font-mono">bash — chmod_examples</span>
+                                </div>
+                                <div class="p-4 terminal-content">
+                                    <pre class="text-sm text-amber-400 leading-relaxed"><code>chmod +x script.sh         # Сделать файл исполняемым
+chmod 755 folder/          # Полные права владельцу, чтение всем остальным
+chmod 644 file.txt         # Чтение/запись владельцу, только чтение всем</code></pre>
+                                </div>
+                                <button onclick="copyCode(this)" class="absolute bottom-2 right-2 p-2 text-gray-500 hover:text-white transition-colors">
+                                    <i data-lucide="copy" class="w-4 h-4"></i>
+                                </button>
+                            </div>
+                            <div class="glass p-6 rounded-2xl text-sm text-gray-400 flex items-center">
+                                <p>Цифровая нотация: 4=Read, 2=Write, 1=Execute. <br/>7 (4+2+1) означает все права. 5 (4+1) — чтение и выполнение.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Command: chown -->
+                    <div class="space-y-4">
+                        <div class="flex items-baseline gap-3">
+                            <h3 class="text-2xl font-bold text-amber-400">chown</h3>
+                            <span class="text-gray-500 text-sm italic">change owner</span>
+                        </div>
+                        <p class="text-gray-300">Изменение владельца и группы файла.</p>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div class="terminal-window">
+                                <div class="terminal-header">
+                                    <div class="flex gap-2">
+                                        <div class="terminal-dot dot-red"></div>
+                                        <div class="terminal-dot dot-yellow"></div>
+                                        <div class="terminal-dot dot-green"></div>
+                                    </div>
+                                    <span class="text-[10px] text-gray-500 font-mono">bash — chown_examples</span>
+                                </div>
+                                <div class="p-4 terminal-content">
+                                    <pre class="text-sm text-amber-400 leading-relaxed"><code>chown user file.txt            # Сменить владельца
+chown user:group file.txt      # Сменить владельца и группу
+chown -R user:group folder/    # Рекурсивно для всей папки</code></pre>
+                                </div>
+                                <button onclick="copyCode(this)" class="absolute bottom-2 right-2 p-2 text-gray-500 hover:text-white transition-colors">
+                                    <i data-lucide="copy" class="w-4 h-4"></i>
+                                </button>
+                            </div>
+                            <div class="glass p-6 rounded-2xl text-sm text-gray-400 flex items-center">
+                                <p>Для выполнения <code class="text-amber-500">chown</code> чаще всего требуются права суперпользователя (<code class="text-amber-500">sudo</code>).</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <footer class="border-t border-gray-800 py-10 text-center text-gray-500 text-sm mt-20">
+        <p>&copy; 2026 LGuide. Сделано для любителей терминала.</p>
+    </footer>
+
+    <script>
+        lucide.createIcons();
+
+        async function copyCode(button) {
+            const pre = button.parentElement.querySelector('pre');
+            const code = pre.innerText;
+            try {
+                await navigator.clipboard.writeText(code);
+                const icon = button.querySelector('i');
+                icon.setAttribute('data-lucide', 'check');
+                button.classList.add('text-emerald-500');
+                lucide.createIcons();
+                
+                setTimeout(() => {
+                    icon.setAttribute('data-lucide', 'copy');
+                    button.classList.remove('text-emerald-500');
+                    lucide.createIcons();
+                }, 2000);
+            } catch (err) {
+                console.error('Failed to copy: ', err);
+            }
+        }
+    </script>
+</body>
+</html>

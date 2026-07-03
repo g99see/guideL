@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>System Config (/etc) | LGuide</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        code, pre { font-family: 'Fira Code', monospace; }
+        .glass {
+            background: rgba(17, 24, 39, 0.7);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+    </style>
+</head>
+<body class="bg-gray-900 text-gray-100 min-h-screen flex flex-col">
+
+    <!-- Navbar -->
+    <nav class="glass fixed top-0 w-full z-50 px-6 py-4">
+        <div class="max-w-7xl mx-auto flex justify-between items-center">
+            <div class="flex items-center gap-2">
+                <a href="index.html" class="flex items-center gap-2">
+                    <i data-lucide="terminal" class="text-emerald-500"></i>
+                    <span class="text-xl font-bold tracking-tighter">L<span class="text-emerald-500">Guide</span></span>
+                </a>
+            </div>
+            <div class="hidden md:flex gap-8 text-sm font-medium text-gray-400">
+                <a href="files.html" class="hover:text-emerald-400 transition-colors">Файлы</a>
+                <a href="arch.html" class="hover:text-emerald-400 transition-colors">Arch Linux</a>
+                <a href="nvim.html" class="hover:text-emerald-400 transition-colors">Neovim</a>
+                <a href="etc.html" class="text-amber-400">Система (/etc)</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="flex-grow pt-24 pb-12 px-6 max-w-7xl mx-auto w-full">
+        <div class="animate__animated animate__fadeIn">
+            <h1 class="text-4xl font-extrabold mb-2">Конфигурация системы (/etc)</h1>
+            <p class="text-gray-400 mb-12">Справочник по ключевым конфигурационным файлам Linux.</p>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                
+                <!-- Section: Users -->
+                <div class="space-y-6">
+                    <div class="flex items-center gap-3 mb-2">
+                        <i data-lucide="users" class="text-amber-500"></i>
+                        <h2 class="text-2xl font-bold">Пользователи и группы</h2>
+                    </div>
+                    <div class="glass p-6 rounded-3xl">
+                        <div class="space-y-4">
+                            <div>
+                                <code class="text-amber-400 block mb-1">/etc/passwd</code>
+                                <p class="text-sm text-gray-400">Информация о пользователях (UID, GID, домашняя директория, shell).</p>
+                            </div>
+                            <div>
+                                <code class="text-amber-400 block mb-1">/etc/shadow</code>
+                                <p class="text-sm text-gray-400">Зашифрованные пароли пользователей.</p>
+                            </div>
+                            <div>
+                                <code class="text-amber-400 block mb-1">/etc/group</code>
+                                <p class="text-sm text-gray-400">Определение групп пользователей.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Section: Network -->
+                <div class="space-y-6">
+                    <div class="flex items-center gap-3 mb-2">
+                        <i data-lucide="network" class="text-blue-500"></i>
+                        <h2 class="text-2xl font-bold">Сеть и DNS</h2>
+                    </div>
+                    <div class="glass p-6 rounded-3xl">
+                        <div class="space-y-4">
+                            <div>
+                                <code class="text-blue-400 block mb-1">/etc/hosts</code>
+                                <p class="text-sm text-gray-400">Статическая таблица сопоставления IP-адресов и имен хостов.</p>
+                            </div>
+                            <div>
+                                <code class="text-blue-400 block mb-1">/etc/resolv.conf</code>
+                                <p class="text-sm text-gray-400">Настройки DNS-серверов.</p>
+                            </div>
+                            <div>
+                                <code class="text-blue-400 block mb-1">/etc/hostname</code>
+                                <p class="text-sm text-gray-400">Имя текущего компьютера.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Section: System Boot -->
+                <div class="space-y-6">
+                    <div class="flex items-center gap-3 mb-2">
+                        <i data-lucide="zap" class="text-red-500"></i>
+                    <h2 class="text-2xl font-bold">Загрузка и система</h2>
+                    </div>
+                    <div class="glass p-6 rounded-3xl">
+                        <div class="space-y-4">
+                            <div>
+                                <code class="text-red-400 block mb-1">/etc/fstab</code>
+                                <p class="text-sm text-gray-400">Информация о монтировании файловых систем.</p>
+                            </div>
+                            <div>
+                                <code class="text-red-400 block mb-1">/etc/mkinitcpio.conf</code>
+                                <p class="text-sm text-gray-400">Конфигурация образа initramfs (в Arch Linux).</p>
+                            </div>
+                            <div>
+                                <code class="text-red-400 block mb-1">/etc/sysctl.conf</code>
+                                <p class="text-sm text-gray-400">Параметры ядра системы.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Section: Security -->
+                <div class="space-y-6">
+                    <div class="flex items-center gap-3 mb-2">
+                        <i data-lucide="shield-check" class="text-emerald-500"></i>
+                        <h2 class="text-2xl font-bold">Безопасность</h2>
+                    </div>
+                    <div class="glass p-6 rounded-3xl">
+                        <div class="space-y-4">
+                            <div>
+                                <code class="text-emerald-400 block mb-1">/etc/sudoers</code>
+                                <p class="text-sm text-gray-400">Конфигурация прав sudo для пользователей.</p>
+                            </div>
+                            <div>
+                                <code class="text-emerald-400 block mb-1">/etc/ssh/sshd_config</code>
+                                <p class="text-sm text-gray-400">Конфигурация SSH-сервера.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <footer class="border-t border-gray-800 py-10 text-center text-gray-500 text-sm mt-20">
+        <p>&copy; 2026 LGuide. Сделано для любителей терминала.</p>
+    </footer>
+
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+</html>

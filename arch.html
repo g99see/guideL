@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Arch Linux | LGuide</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        code, pre { font-family: 'Fira Code', monospace; }
+        .glass {
+            background: rgba(17, 24, 39, 0.7);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .command-row:hover {
+            background: rgba(59, 130, 246, 0.05);
+        }
+    </style>
+</head>
+<body class="bg-gray-900 text-gray-100 min-h-screen flex flex-col">
+
+    <!-- Navbar -->
+    <nav class="glass fixed top-0 w-full z-50 px-6 py-4">
+        <div class="max-w-7xl mx-auto flex justify-between items-center">
+            <div class="flex items-center gap-2">
+                <a href="index.html" class="flex items-center gap-2">
+                    <i data-lucide="terminal" class="text-emerald-500"></i>
+                    <span class="text-xl font-bold tracking-tighter">L<span class="text-emerald-500">Guide</span></span>
+                </a>
+            </div>
+            <div class="hidden md:flex gap-8 text-sm font-medium text-gray-400">
+                <a href="files.html" class="hover:text-emerald-400 transition-colors">Файлы</a>
+                <a href="arch.html" class="text-blue-400">Arch Linux</a>
+                <a href="nvim.html" class="hover:text-emerald-400 transition-colors">Neovim</a>
+                <a href="etc.html" class="hover:text-emerald-400 transition-colors">Система (/etc)</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="flex-grow pt-24 pb-12 px-6 max-w-7xl mx-auto w-full">
+        <div class="animate__animated animate__fadeIn">
+            <h1 class="text-4xl font-extrabold mb-2">Arch Linux Guide</h1>
+            <p class="text-gray-400 mb-12">Управление пакетами, ключами и системными компонентами.</p>
+
+            <!-- Section: Pacman -->
+            <section class="mb-16">
+                <div class="flex items-center gap-3 mb-6">
+                    <i data-lucide="package" class="text-blue-500"></i>
+                    <h2 class="text-2xl font-bold">Управление пакетами (pacman)</h2>
+                </div>
+                <div class="glass rounded-3xl overflow-hidden">
+                    <table class="w-full text-left border-collapse">
+                        <thead>
+                            <tr class="bg-gray-800/50 text-gray-300 text-sm uppercase tracking-wider">
+                                <th class="px-6 py-4 font-semibold">Команда</th>
+                                <th class="px-6 py-4 font-semibold">Описание</th>
+                                <th class="px-6 py-4 font-semibold">Пример</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-gray-800">
+                            <tr class="command-row transition-colors">
+                                <td class="px-6 py-4"><code class="text-blue-400 font-bold text-lg">pacman -S</code></td>
+                                <td class="px-6 py-4 text-gray-300">Установка пакета</td>
+                                <td class="px-6 py-4"><code class="text-blue-400 bg-blue-400/10 px-2 py-1 rounded">pacman -S vim</code></td>
+                            </tr>
+                            <tr class="command-row transition-colors">
+                                <td class="px-6 py-4"><code class="text-blue-400 font-bold text-lg">pacman -Syu</code></td>
+                                <td class="px-6 py-4 text-gray-300">Полное обновление системы</td>
+                                <td class="px-6 py-4"><code class="text-blue-400 bg-blue-400/10 px-2 py-1 rounded">pacman -Syu</code></td>
+                            </tr>
+                            <tr class="command-row transition-colors">
+                                <td class="px-6 py-4"><code class="text-blue-400 font-bold text-lg">pacman -Rs</code></td>
+                                <td class="px-6 py-4 text-gray-300">Удаление пакета и его зависимостей</td>
+                                <td class="px-6 py-4"><code class="text-blue-400 bg-blue-400/10 px-2 py-1 rounded">pacman -Rs package</code></td>
+                            </tr>
+                            <tr class="command-row transition-colors">
+                                <td class="px-6 py-4"><code class="text-blue-400 font-bold text-lg">pacman -Ss</code></td>
+                                <td class="px-6 py-4 text-gray-300">Поиск пакета в репозиториях</td>
+                                <td class="px-6 py-4"><code class="text-blue-400 bg-blue-400/10 px-2 py-1 rounded">pacman -Ss kernel</code></td>
+                            </tr>
+                            <tr class="command-row transition-colors">
+                                <td class="px-6 py-4"><code class="text-blue-400 font-bold text-lg">pacman -Qi</code></td>
+                                <td class="px-6 py-4 text-gray-300">Информация об установленном пакете</td>
+                                <td class="px-6 py-4"><code class="text-blue-400 bg-blue-400/10 px-2 py-1 rounded">pacman -Qi bash</code></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Section: Keys -->
+            <section class="mb-16">
+                <div class="flex items-center gap-3 mb-6">
+                    <i data-lucide="key" class="text-amber-500"></i>
+                    <h2 class="text-2xl font-bold">Управление ключами (pacman-key)</h2>
+                </div>
+                <div class="glass rounded-3xl overflow-hidden">
+                    <table class="w-full text-left border-collapse">
+                        <thead>
+                            <tr class="bg-gray-800/50 text-gray-300 text-sm uppercase tracking-wider">
+                                <th class="px-6 py-4 font-semibold">Команда</th>
+                                <th class="px-6 py-4 font-semibold">Описание</th>
+                                <th class="px-6 py-4 font-semibold">Пример</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-gray-800">
+                            <tr class="command-row transition-colors">
+                                <td class="px-6 py-4"><code class="text-amber-400 font-bold text-lg">pacman-key --init</code></td>
+                                <td class="px-6 py-4 text-gray-300">Инициализация keyring</td>
+                                <td class="px-6 py-4"><code class="text-blue-400 bg-blue-400/10 px-2 py-1 rounded">sudo pacman-key --init</code></td>
+                            </tr>
+                            <tr class="command-row transition-colors">
+                                <td class="px-6 py-4"><code class="text-amber-400 font-bold text-lg">pacman-key --populate</code></td>
+                                <td class="px-6 py-4 text-gray-300">Заполнение ключами Arch Linux</td>
+                                <td class="px-6 py-4"><code class="text-blue-400 bg-blue-400/10 px-2 py-1 rounded">sudo pacman-key --populate archlinux</code></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Section: Systemd -->
+            <section class="mb-16">
+                <div class="flex items-center gap-3 mb-6">
+                    <i data-lucide="cpu" class="text-red-500"></i>
+                    <h2 class="text-2xl font-bold">Системные службы (systemctl)</h2>
+                </div>
+                <div class="glass rounded-3xl overflow-hidden">
+                    <table class="w-full text-left border-collapse">
+                        <thead>
+                            <tr class="bg-gray-800/50 text-gray-300 text-sm uppercase tracking-wider">
+                                <th class="px-6 py-4 font-semibold">Команда</th>
+                                <th class="px-6 py-4 font-semibold">Описание</th>
+                                <th class="px-6 py-4 font-semibold">Пример</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-gray-800">
+                            <tr class="command-row transition-colors">
+                                <td class="px-6 py-4"><code class="text-red-400 font-bold text-lg">systemctl start</code></td>
+                                <td class="px-6 py-4 text-gray-300">Запустить службу сейчас</td>
+                                <td class="px-6 py-4"><code class="text-blue-400 bg-blue-400/10 px-2 py-1 rounded">sudo systemctl start docker</code></td>
+                            </tr>
+                            <tr class="command-row transition-colors">
+                                <td class="px-6 py-4"><code class="text-red-400 font-bold text-lg">systemctl enable</code></td>
+                                <td class="px-6 py-4 text-gray-300">Добавить службу в автозагрузку</td>
+                                <td class="px-6 py-4"><code class="text-blue-400 bg-blue-400/10 px-2 py-1 rounded">sudo systemctl enable sshd</code></td>
+                            </tr>
+                            <tr class="command-row transition-colors">
+                                <td class="px-6 py-4"><code class="text-red-400 font-bold text-lg">systemctl status</code></td>
+                                <td class="px-6 py-4 text-gray-300">Посмотреть статус службы</td>
+                                <td class="px-6 py-4"><code class="text-blue-400 bg-blue-400/10 px-2 py-1 rounded">systemctl status NetworkManager</code></td>
+                            </tr>
+                            <tr class="command-row transition-colors">
+                                <td class="px-6 py-4"><code class="text-red-400 font-bold text-lg">systemctl stop</code></td>
+                                <td class="px-6 py-4 text-gray-300">Остановить службу</td>
+                                <td class="px-6 py-4"><code class="text-blue-400 bg-blue-400/10 px-2 py-1 rounded">sudo systemctl stop bluetooth</code></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <footer class="border-t border-gray-800 py-10 text-center text-gray-500 text-sm mt-20">
+        <p>&copy; 2026 LGuide. Сделано для любителей терминала.</p>
+    </footer>
+
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+</html>

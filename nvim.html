@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Neovim Guide | LGuide</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; scroll-behavior: smooth; }
+        code, pre { font-family: 'Fira Code', monospace; }
+        .glass {
+            background: rgba(17, 24, 39, 0.7);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .sticky-nav {
+            position: sticky;
+            top: 80px;
+            height: fit-content;
+        }
+        .command-tag {
+            background: rgba(168, 85, 247, 0.1);
+            color: #a855f7;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-family: 'Fira Code', monospace;
+            font-size: 0.9em;
+        }
+    </style>
+</head>
+<body class="bg-gray-900 text-gray-100 min-h-screen flex flex-col">
+
+    <!-- Navbar -->
+    <nav class="glass fixed top-0 w-full z-50 px-6 py-4">
+        <div class="max-w-7xl mx-auto flex justify-between items-center">
+            <div class="flex items-center gap-2">
+                <a href="index.html" class="flex items-center gap-2">
+                    <i data-lucide="terminal" class="text-emerald-500"></i>
+                    <span class="text-xl font-bold tracking-tighter">L<span class="text-emerald-500">Guide</span></span>
+                </a>
+            </div>
+            <div class="hidden md:flex gap-8 text-sm font-medium text-gray-400">
+                <a href="files.html" class="hover:text-emerald-400 transition-colors">Файлы</a>
+                <a href="arch.html" class="hover:text-emerald-400 transition-colors">Arch Linux</a>
+                <a href="nvim.html" class="text-purple-400">Neovim</a>
+                <a href="etc.html" class="hover:text-emerald-400 transition-colors">Система (/etc)</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="flex-grow pt-24 pb-12 px-6 max-w-7xl mx-auto w-full flex gap-8">
+        <!-- Sidebar Navigation -->
+        <aside class="hidden lg:block w-64 flex-shrink-0">
+            <div class="sticky-nav glass p-6 rounded-3xl">
+                <h3 class="text-xs font-bold text-gray-500 uppercase tracking-widest mb-4">Разделы</h3>
+                <nav class="flex flex-col gap-3 text-sm text-gray-400">
+                    <a href="#modes" class="hover:text-purple-400 transition-colors">Режимы</a>
+                    <a href="#navigation" class="hover:text-purple-400 transition-colors">Навигация</a>
+                    <a href="#editing" class="hover:text-purple-400 transition-colors">Редактирование</a>
+                    <a href="#search" class="hover:text-purple-400 transition-colors">Поиск и Замена</a>
+                    <a href="#windows" class="hover:text-purple-400 transition-colors">Окна и Вкладки</a>
+                </nav>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="flex-grow animate__animated animate__fadeIn">
+            <h1 class="text-4xl font-extrabold mb-2">Neovim Master Guide</h1>
+            <p class="text-gray-400 mb-12">Справочник по эффективной работе в текстовом редакторе Neovim.</p>
+
+            <!-- Section: Modes -->
+            <section id="modes" class="mb-20">
+                <div class="flex items-center gap-3 mb-6">
+                    <i data-lucide="layers" class="text-purple-500"></i>
+                    <h2 class="text-2xl font-bold">Режимы (Modes)</h2>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div class="glass p-6 rounded-2xl">
+                        <h4 class="text-purple-400 font-bold mb-2">Normal Mode</h4>
+                        <p class="text-sm text-gray-400">Основной режим для перемещения и выполнения команд. Нажмите <span class="command-tag">Esc</span>, чтобы вернуться сюда.</p>
+                    </div>
+                    <div class="glass p-6 rounded-2xl">
+                        <h4 class="text-purple-400 font-bold mb-2">Insert Mode</h4>
+                        <p class="text-sm text-gray-400">Режим ввода текста. Вход: <span class="command-tag">i</span>, <span class="command-tag">a</span>, <span class="command-tag">o</span>.</p>
+                    </div>
+                    <div class="glass p-6 rounded-2xl">
+                        <h4 class="text-purple-400 font-bold mb-2">Visual Mode</h4>
+                        <p class="text-sm text-gray-400">Выделение текста. Вход: <span class="command-tag">v</span> (символьный), <span class="command-tag">V</span> (строчный), <span class="command-tag">&lt;Ctrl-v&gt;</span> (блочный).</p>
+                    </div>
+                    <div class="glass p-6 rounded-2xl">
+                        <h4 class="text-purple-400 font-bold mb-2">Command Mode</h4>
+                        <p class="text-sm text-gray-400">Выполнение команд. Вход: <span class="command-tag">:</span> в нормальном режиме.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section: Navigation -->
+            <section id="navigation" class="mb-20">
+                <div class="flex items-center gap-3 mb-6">
+                    <i data-lucide="move" class="text-purple-500"></i>
+                    <h2 class="text-2xl font-bold">Навигация (Navigation)</h2>
+                </div>
+                <div class="glass rounded-3xl overflow-hidden">
+                    <table class="w-full text-left border-collapse">
+                        <thead>
+                            <tr class="bg-gray-800/50 text-gray-300 text-sm uppercase tracking-wider">
+                                <th class="px-6 py-4 font-semibold">Команда</th>
+                                <th class="px-6 py-4 font-semibold">Действие</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-gray-800">
+                            <tr><td class="px-6 py-4"><code class="text-purple-400">h</code></td><td class="px-6 py-4 text-gray-300">Слева</td></tr>
+                            <tr><td class="px-6 py-4"><code class="text-purple-400">j</code></td><td class="px-6 py-4 text-gray-300">Вниз</td></tr>
+                            <tr><td class="px-6 py-4"><code class="text-purple-400">k</code></td><td class="px-6 py-4 text-gray-300">Вверх</td></tr>
+                            <tr><td class="px-6 py-4"><code class="text-purple-400">l</code></td><td class="px-6 py-4 text-gray-300">Справа</td></tr>
+                            <tr><td class="px-6 py-4"><code class="text-purple-400">w</code></td><td class="px-6 py-4 text-gray-300">В начало следующего слова</td></tr>
+                            <tr><td class="px-6 py-4"><code class="text-purple-400">b</code></td><td class="px-6 py-4 text-gray-300">В начало предыдущего слова</td></tr>
+                            <tr><td class="px-6 py-4"><code class="text-purple-400">0</code></td><td class="px-6 py-4 text-gray-300">В начало строки</td></tr>
+                            <tr><td class="px-6 py-4"><code class="text-purple-400">$</code></td><td class="px-6 py-4 text-gray-300">В конец строки</td></tr>
+                            <tr><td class="px-6 py-4"><code class="text-purple-400">gg</code></td><td class="px-6 py-4 text-gray-300">В начало файла</td></tr>
+                            <tr><td class="px-6 py-4"><code class="text-purple-400">G</code></td><td class="px-6 py-4 text-gray-300">В конец файла</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Section: Editing -->
+            <section id="editing" class="mb-20">
+                <div class="flex items-center gap-3 mb-6">
+                    <i data-lucide="edit-2" class="text-purple-500"></i>
+                    <h2 class="text-2xl font-bold">Редактирование (Editing)</h2>
+                </div>
+                <div class="glass rounded-3xl overflow-hidden">
+                    <table class="w-full text-left border-collapse">
+                        <thead>
+                            <tr class="bg-gray-800/50 text-gray-300 text-sm uppercase tracking-wider">
+                                <th class="px-6 py-4 font-semibold">Команда</th>
+                                <th class="px-6 py-4 font-semibold">Действие</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-gray-800">
+                            <tr><td class="px-6 py-4"><code class="text-purple-400">x</code></td><td class="px-6 py-4 text-gray-300">Удалить символ под курсором</td></tr>
+                            <tr><td class="px-6 py-4"><code class="text-purple-400">dd</code></td><td class="px-6 py-4 text-gray-300">Удалить (вырезать) строку</td></tr>
+                            <tr><td class="px-6 py-4"><code class="text-purple-400">yy</code></td><td class="px-6 py-4 text-gray-300">Копировать (yank) строку</td></tr>
+                            <tr><td class="px-6 py-4"><code class="text-purple-400">p</code></td><td class="px-6 py-4 text-gray-300">Вставить после курсора</td></tr>
+                            <tr><td class="px-6 py-4"><code class="text-purple-400">u</code></td><td class="px-6 py-4 text-gray-300">Отменить последнее действие (undo)</td></tr>
+                            <tr><td class="px-6 py-4"><code class="text-purple-400">Ctrl + r</code></td><td class="px-6 py-4 text-gray-300">Вернуть отмененное (redo)</td></tr>
+                            <tr><td class="px-6 py-4"><code class="text-purple-400">ciw</code></td><td class="px-6 py-4 text-gray-300">Изменить текущее слово (change inner word)</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Section: Search -->
+            <section id="search" class="mb-20">
+                <div class="flex items-center gap-3 mb-6">
+                    <i data-lucide="search" class="text-purple-500"></i>
+                    <h2 class="text-2xl font-bold">Поиск и Замена (Search & Replace)</h2>
+                </div>
+                <div class="glass rounded-3xl overflow-hidden">
+                    <table class="w-full text-left border-collapse">
+                        <thead>
+                            <tr class="bg-gray-800/50 text-gray-300 text-sm uppercase tracking-wider">
+                                <th class="px-6 py-4 font-semibold">Команда</th>
+                                <th class="px-6 py-4 font-semibold">Действие</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-gray-800">
+                            <tr><td class="px-6 py-4"><code class="text-purple-400">/pattern</code></td><td class="px-6 py-4 text-gray-300">Поиск вперед по тексту</td></tr>
+                            <tr><td class="px-6 py-4"><code class="text-purple-400">?pattern</code></td><td class="px-6 py-4 text-gray-300">Поиск назад по тексту</td></tr>
+                            <tr><td class="px-6 py-4"><code class="text-purple-400">n</code></td><td class="px-6 py-4 text-gray-300">Следующее совпадение</td></tr>
+                            <tr><td class="px-6 py-4"><code class="text-purple-400">N</code></td><td class="px-6 py-4 text-gray-300">Предыдущее совпадение</td></tr>
+                            <tr><td class="px-6 py-4"><code class="text-purple-400">:%s/old/new/g</code></td><td class="px-6 py-4 text-gray-300">Заменить все 'old' на 'new' во всем файле</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Section: Windows -->
+            <section id="windows" class="mb-20">
+                <div class="flex items-center gap-3 mb-6">
+                    <i data-lucide="layout" class="text-purple-500"></i>
+                    <h2 class="text-2xl font-bold">Окна и Вкладки (Windows & Tabs)</h2>
+                </div>
+                <div class="glass rounded-3xl overflow-hidden">
+                    <table class="w-full text-left border-collapse">
+                        <thead>
+                            <tr class="bg-gray-800/50 text-gray-300 text-sm uppercase tracking-wider">
+                                <th class="px-6 py-4 font-semibold">Команда</th>
+                                <th class="px-6 py-4 font-semibold">Действие</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-gray-800">
+                            <tr><td class="px-6 py-4"><code class="text-purple-400">:split</code> или <code class="text-purple-400">:sp</code></td><td class="px-6 py-4 text-gray-300">Разделить окно по горизонтали</td></tr>
+                            <tr><td class="px-6 py-4"><code class="text-purple-400">:vsplit</code> или <code class="text-purple-400">:vs</code></td><td class="px-6 py-4 text-gray-300">Разделить окно по вертикали</td></tr>
+                            <tr><td class="px-6 py-4"><code class="text-purple-400">Ctrl + w + w</code></td><td class="px-6 py-4 text-gray-300">Переключение между окнами</td></tr>
+                            <tr><td class="px-6 py-4"><code class="text-purple-400">Ctrl + w + q</code></td><td class="px-6 py-4 text-gray-300">Закрыть текущее окно</td></tr>
+                            <tr><td class="px-6 py-4"><code class="text-purple-400">:tabnew</code></td><td class="px-6 py-4 text-gray-300">Создать новую вкладку</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <footer class="border-t border-gray-800 py-10 text-center text-gray-500 text-sm mt-20">
+        <p>&copy; 2026 LGuide. Сделано для любителей терминала.</p>
+    </footer>
+
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+</html>
